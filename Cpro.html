@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculatrice Programmeur</title>
+  <link rel="stylesheet" href="Cpro.css" />
+</head>
+<body>
+
+  <div class="calculatrice">
+
+    <!-- ── Affichage principal ── -->
+    <div class="affichage">
+      <div id="expression-precedente" class="expression-precedente"></div>
+      <div id="operande-courant" class="operande-courant">0</div>
+
+      <!-- Conversions en temps réel -->
+      <div class="conversions">
+        <div class="ligne-conversion">
+          <span class="etiquette">HEX</span>
+          <span id="affichage-hex" class="valeur-conversion">0</span>
+        </div>
+        <div class="ligne-conversion">
+          <span class="etiquette">DEC</span>
+          <span id="affichage-dec" class="valeur-conversion">0</span>
+        </div>
+        <div class="ligne-conversion">
+          <span class="etiquette">OCT</span>
+          <span id="affichage-oct" class="valeur-conversion">0</span>
+        </div>
+        <div class="ligne-conversion">
+          <span class="etiquette">BIN</span>
+          <span id="affichage-bin" class="valeur-conversion">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Sélection de la base ── -->
+    <div class="groupe-base">
+      <button class="btn-base active" data-base="16">HEX</button>
+      <button class="btn-base"        data-base="10">DEC</button>
+      <button class="btn-base"        data-base="8" >OCT</button>
+      <button class="btn-base"        data-base="2" >BIN</button>
+    </div>
+
+    <!-- ── Clavier ── -->
+    <div class="clavier">
+
+      <!-- Ligne 1 : fonctions -->
+      <button class="btn-fonction"  data-action="effacer">C</button>
+      <button class="btn-fonction"  data-action="negatif">+/−</button>
+      <button class="btn-fonction"  data-action="non-bit">NOT</button>
+      <button class="btn-operateur" data-operateur="÷">÷</button>
+
+      <!-- Ligne 2 : chiffres 7-8-9 + opérateur -->
+      <button class="btn-chiffre" data-chiffre="7">7</button>
+      <button class="btn-chiffre" data-chiffre="8">8</button>
+      <button class="btn-chiffre" data-chiffre="9">9</button>
+      <button class="btn-operateur" data-operateur="x">×</button>
+
+      <!-- Ligne 3 : chiffres 4-5-6 + opérateur -->
+      <button class="btn-chiffre" data-chiffre="4">4</button>
+      <button class="btn-chiffre" data-chiffre="5">5</button>
+      <button class="btn-chiffre" data-chiffre="6">6</button>
+      <button class="btn-operateur" data-operateur="-">−</button>
+
+      <!-- Ligne 4 : chiffres 1-2-3 + opérateur -->
+      <button class="btn-chiffre" data-chiffre="1">1</button>
+      <button class="btn-chiffre" data-chiffre="2">2</button>
+      <button class="btn-chiffre" data-chiffre="3">3</button>
+      <button class="btn-operateur" data-operateur="+">+</button>
+
+      <!-- Ligne 5 : chiffre 0 + supprimer + égal -->
+      <button class="btn-chiffre" data-chiffre="0">0</button>
+      <button class="btn-fonction" data-action="supprimer">⌫</button>
+      <button class="btn-egal"     data-action="calculer">=</button>
+
+      <!-- Ligne 6 : lettres hexadécimales -->
+      <button class="btn-chiffre btn-hex" data-chiffre="A">A</button>
+      <button class="btn-chiffre btn-hex" data-chiffre="B">B</button>
+      <button class="btn-chiffre btn-hex" data-chiffre="C">C</button>
+      <button class="btn-chiffre btn-hex" data-chiffre="D">D</button>
+
+      <!-- Ligne 7 : lettres hex + opérateurs bit -->
+      <button class="btn-chiffre  btn-hex"  data-chiffre="E">E</button>
+      <button class="btn-chiffre  btn-hex"  data-chiffre="F">F</button>
+      <button class="btn-operateur btn-bit" data-operateur="&">AND</button>
+      <button class="btn-operateur btn-bit" data-operateur="|">OR</button>
+
+      <!-- Ligne 8 : opérateurs bit + modulo -->
+      <button class="btn-operateur btn-bit" data-operateur="^">XOR</button>
+      <button class="btn-operateur btn-bit" data-operateur="%">MOD</button>
+
+    </div><!-- /clavier -->
+
+    <!-- ── Historique ── -->
+    <div class="historique">
+      <div class="historique-entete">
+        <span>Historique</span>
+        <button id="btn-vider-historique">Vider</button>
+      </div>
+      <ul id="liste-historique">
+        <li class="historique-vide"><em>Aucun calcul pour l'instant</em></li>
+      </ul>
+    </div>
+
+  </div><!-- /calculatrice -->
+
+  <script src="Cpro.js"></script>
+</body>
+</html>

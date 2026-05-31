@@ -1,0 +1,323 @@
+/* ============================================================
+   Cpro.css  –  Calculatrice Programmeur
+   Thème : dark + neon cyan (style terminal)
+   ============================================================ */
+
+/* ── Variables globales ── */
+:root {
+  --fond-page        : #0d0f14;
+  --fond-calc        : #12151c;
+  --fond-affichage   : #0a0c11;
+  --fond-bouton      : #1a1e28;
+  --fond-bouton-hover: #222737;
+
+  --couleur-principale : #00e5ff;   /* cyan néon               */
+  --couleur-operateur  : #ff6b35;   /* orange pour opérateurs  */
+  --couleur-fonction   : #7c83ff;   /* violet pour fonctions   */
+  --couleur-egal       : #00e5ff;   /* cyan pour =             */
+  --couleur-bit        : #39ff14;   /* vert néon pour bits     */
+
+  --texte-principal  : #e8eaf0;
+  --texte-secondaire : #5a6070;
+  --texte-conversion : #8090a0;
+
+  --bordure          : #1e2535;
+  --rayon            : 8px;
+  --rayon-grand      : 14px;
+
+  --police-affichage : 'Courier New', Courier, monospace;
+  --police-corps     : 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Reset minimal ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Page ── */
+body {
+  background-color: var(--fond-page);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 32px 16px;
+  font-family: var(--police-corps);
+  color: var(--texte-principal);
+}
+
+/* ── Conteneur calculatrice ── */
+.calculatrice {
+  width: 360px;
+  background-color: var(--fond-calc);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-grand);
+  overflow: hidden;
+  box-shadow:
+    0 0 40px rgba(0, 229, 255, 0.05),
+    0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Affichage ── */
+.affichage {
+  background-color: var(--fond-affichage);
+  padding: 20px 20px 12px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.expression-precedente {
+  font-family: var(--police-affichage);
+  font-size: 13px;
+  color: var(--texte-secondaire);
+  min-height: 18px;
+  text-align: right;
+  letter-spacing: 0.5px;
+}
+
+.operande-courant {
+  font-family: var(--police-affichage);
+  font-size: 38px;
+  font-weight: bold;
+  color: var(--couleur-principale);
+  text-align: right;
+  word-break: break-all;
+  letter-spacing: 1px;
+  margin: 6px 0 14px;
+  text-shadow: 0 0 14px rgba(0, 229, 255, 0.4);
+}
+
+/* ── Conversions ── */
+.conversions {
+  border-top: 1px solid var(--bordure);
+  padding-top: 10px;
+}
+
+.ligne-conversion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 0;
+}
+
+.etiquette {
+  font-family: var(--police-affichage);
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--texte-secondaire);
+  width: 36px;
+  letter-spacing: 1px;
+}
+
+.valeur-conversion {
+  font-family: var(--police-affichage);
+  font-size: 13px;
+  color: var(--texte-conversion);
+  word-break: break-all;
+  text-align: right;
+  flex: 1;
+}
+
+/* ── Sélection de base ── */
+.groupe-base {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background-color: var(--bordure);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.btn-base {
+  background-color: var(--fond-bouton);
+  border: none;
+  color: var(--texte-secondaire);
+  font-family: var(--police-affichage);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 10px 0;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-base:hover {
+  background-color: var(--fond-bouton-hover);
+  color: var(--texte-principal);
+}
+
+.btn-base.active {
+  background-color: rgba(0, 229, 255, 0.12);
+  color: var(--couleur-principale);
+  box-shadow: inset 0 -2px 0 var(--couleur-principale);
+}
+
+/* ── Clavier ── */
+.clavier {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background-color: var(--bordure);
+  padding: 1px;
+}
+
+/* ── Style commun à tous les boutons du clavier ── */
+.clavier button {
+  background-color: var(--fond-bouton);
+  border: none;
+  color: var(--texte-principal);
+  font-size: 18px;
+  font-family: var(--police-corps);
+  padding: 18px 0;
+  cursor: pointer;
+  transition: background-color 0.1s, transform 0.08s;
+  user-select: none;
+}
+
+.clavier button:hover:not(:disabled) {
+  background-color: var(--fond-bouton-hover);
+}
+
+.clavier button:active:not(:disabled) {
+  transform: scale(0.94);
+  background-color: #2a2e40;
+}
+
+/* ── Boutons désactivés (base non compatible) ── */
+.clavier button:disabled,
+.clavier button.desactive {
+  color: #2a3040;
+  cursor: not-allowed;
+}
+
+/* ── Boutons de fonction (C, +/−, NOT, ⌫) ── */
+.btn-fonction {
+  color: var(--couleur-fonction) !important;
+  font-size: 15px !important;
+  font-weight: 600;
+}
+
+/* ── Boutons opérateurs arithmétiques ── */
+.btn-operateur {
+  color: var(--couleur-operateur) !important;
+  font-weight: 700;
+}
+
+/* ── Boutons opérateurs bit (AND, OR, XOR, MOD) ── */
+.btn-bit {
+  color: var(--couleur-bit) !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ── Bouton = ── */
+.btn-egal {
+  background-color: rgba(0, 229, 255, 0.12) !important;
+  color: var(--couleur-principale) !important;
+  font-weight: 700;
+  font-size: 22px !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.25);
+}
+
+.btn-egal:hover:not(:disabled) {
+  background-color: rgba(0, 229, 255, 0.22) !important;
+}
+
+/* ── Chiffres hex (A–F) légèrement distincts ── */
+.btn-hex {
+  color: #a0c8e0 !important;
+  font-size: 16px !important;
+  font-family: var(--police-affichage) !important;
+}
+
+/* ── Effet flash sur pression (ajouté par JS) ── */
+.clavier button.flash {
+  background-color: #2e3448;
+}
+
+/* ── Historique ── */
+.historique {
+  border-top: 1px solid var(--bordure);
+  padding: 12px 16px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.historique-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.historique-entete span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--texte-secondaire);
+  text-transform: uppercase;
+}
+
+#btn-vider-historique {
+  background: none;
+  border: 1px solid var(--bordure);
+  color: var(--texte-secondaire);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+#btn-vider-historique:hover {
+  color: #ff4444;
+  border-color: #ff4444;
+}
+
+#liste-historique {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.historique-item {
+  font-family: var(--police-affichage);
+  font-size: 12px;
+  color: var(--texte-conversion);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--bordure);
+  line-height: 1.5;
+}
+
+.historique-item:last-child {
+  border-bottom: none;
+}
+
+.historique-item .resultat-histoire {
+  color: var(--couleur-principale);
+  font-weight: bold;
+}
+
+.historique-vide {
+  font-size: 12px;
+  color: var(--texte-secondaire);
+  font-style: italic;
+  text-align: center;
+  padding: 8px 0;
+}
+
+/* ── Scrollbar personnalisée ── */
+.historique::-webkit-scrollbar {
+  width: 4px;
+}
+
+.historique::-webkit-scrollbar-track {
+  background: var(--fond-calc);
+}
+
+.historique::-webkit-scrollbar-thumb {
+  background: var(--bordure);
+  border-radius: 2px;
+}
